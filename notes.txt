@@ -1,0 +1,31 @@
+Bangla OCR Quality Evaluation Project Notes
+=============================================
+
+Project Goals:
+- Evaluate Bangla OCR output quality using Unicode-aware metrics
+- Develop low-parameter quality score (max 12 fitted parameters)
+- Build calibrated confidence model from OCR text features alone
+- Analyze error patterns (matras, conjuncts, visually similar chars)
+
+Key Research Questions:
+1. How do code-point CER and grapheme-cluster CER differ?
+2. Can a declared low-parameter score summarize held-out line quality?
+3. Can OCR-string-only features predict line correctness with good calibration?
+
+Unit of Analysis: One text line
+
+Main Resources:
+- Datasets: Hugging Face (swapnil7777 or arobin79)
+- OCR Engine: Tesseract Bengali or Surya
+- Evaluation Tools: dinglehopper, SBB OCR Confidence, eval-ocr-htr
+
+Next Steps:
+1. Inspect dataset licenses and provenance
+2. Build small end-to-end pilot
+3. Validate grapheme segmentation
+4. Test page-to-line segmentation (10-20 pages)
+5. Fit quality score and confidence models
+
+Parameter Budget: 12 total
+- Quality score: 2-3 parameters
+- Confidence model: ≤7 parameters (intercept + 6 features)
